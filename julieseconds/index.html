@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Send+Flowers&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Love+Light&display=swap" rel="stylesheet">
+
+<!-- <link href="https://fonts.googleapis.com/css?family=Macondo+Swash+Caps|Macondo" rel="stylesheet"> -->
+<!--     <link href="https://fonts.googleapis.com/css?family=Cormorant:300,400" rel="stylesheet"> -->
+    <style>
+
+    body {
+        background: black;
+    }
+
+    .clock {
+        position: absolute;
+        top: 45%;
+        left: 50%;
+        transform: translateX(-50%) translateY(-50%);
+        color: #17D4FE;
+        font-size: 70px;
+        font-weight: 1000;
+        font-style: normal;
+        /* font-family: "Love Light", cursive; */
+        font-family: "Send Flowers", cursive;
+        letter-spacing: 0px;
+        word-break-wrap: false;
+        overflow-wrap: normal;
+        white-space: nowrap;
+    }
+
+    .birthday {
+        position: absolute;
+        top: 5%;
+        left: 50%;
+        transform: translateX(-50%) translateY(-50%);
+        color: #17D4FE;
+        font-weight: 1000;
+        font-style: normal;
+        font-size: 15px;
+        /* font-family: "Love Light", cursive; */
+        font-family: "Send Flowers", cursive;
+        letter-spacing: 3px;
+        word-break-wrap: false;
+        overflow-wrap: normal;
+        white-space: nowrap;
+    }
+
+    .now {
+        position: absolute;
+        top: 90%;
+        left: 50%;
+        transform: translateX(-50%) translateY(-50%);
+        color: #17D4FE;
+        font-size: 15px;
+        font-weight: 1000;
+        font-style: normal;
+        /* font-family: Cormorant; */
+        font-family: "Send Flowers", cursive;
+        letter-spacing: 3px;
+        word-break-wrap: false;
+        overflow-wrap: normal;
+        white-space: nowrap;
+    }    
+
+    .goldcounter {
+        color: #FFD700;
+        font-size: 90px;
+    }
+
+    .goldclock {
+        color: #FFD700;
+        font-size: 20px;
+    }
+
+    </style>
+  </head>
+  <body>
+    <div id="Julieseconds" class="clock" onload="showDates()"></div>
+    <div id="Birthday" class="birthday"></div>
+    <div id="Now" class="now"></div>
+    <script>
+      const dateThen = new Date(Date.parse('09 Nov 1973 05:47:00 UTC'));
+      const dateTarget = new Date(dateThen.getTime() + 1000 * 1000 * 1000 * 1000);
+
+      function showDates() {
+        document.getElementById("Birthday").innerText = formatDateTime(dateThen);
+        document.getElementById("Birthday").textContent = formatDateTime(dateThen);
+        showTime();
+      }
+
+      function showTime() {
+        var dateNow = new Date();
+        var julieseconds = Math.floor((dateNow - dateThen) / 1000);
+        const counterElement = document.getElementById("Julieseconds");
+        const nowElement = document.getElementById("Now");
+
+        if (julieseconds >= 1000000000 && julieseconds < 1000000060) {
+          counterElement.innerText = formatcounter(1000000000);
+          counterElement.textContent = formatcounter(1000000000);
+          counterElement.classList.add("goldcounter");
+          nowElement.innerText = formatDateTime(dateTarget);
+          nowElement.textContent = formatDateTime(dateTarget);
+          nowElement.classList.add("goldclock");
+        } else {
+          counterElement.innerText = formatcounter(julieseconds);
+          counterElement.textContent = formatcounter(julieseconds);
+          counterElement.classList.remove("goldcounter");
+          nowElement.innerText = formatDateTime(dateNow);
+          nowElement.textContent = formatDateTime(dateNow);
+          nowElement.classList.remove("goldclock");
+        }
+        
+        setTimeout(showTime, 100);
+      }
+
+      function formatcounter(seconds) {
+        return Number(seconds).toLocaleString().replace(/,/g, " ");
+      }
+
+      function formatDateTime(date) {
+        var year = date.getFullYear();
+        var month = date.getMonth();
+        var dayOfMonth = date.getDate();
+        var hour = date.getHours();
+        var minutes = date.getMinutes();
+        var seconds = date.getSeconds();
+        return ""
+          + year
+          + "-"
+          + pad(month + 1)
+          + "-"
+          + pad(dayOfMonth)
+          + " "
+          + pad(hour)
+          + ":"
+          + pad(minutes)
+          + ":"
+          + pad(seconds);
+      }
+
+      function pad(num) {
+        return ("" + num).padStart(2, '0');
+      }
+
+      showDates();
+    </script>
+  </body>
+</html>
